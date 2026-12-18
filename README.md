@@ -82,7 +82,7 @@ End-to-end tests (Playwright, using the Chrome installed on the machine): `npm r
 The design has a few iterations that conflict. These are the choices taken:
 
 - **Availability title.** Some frames show "Availability" with no tabs; later ones (C27/C41/C42) show "Availability & pricing" with an Availability/Pricing tab bar. The later version is used, because the unsaved-changes modal for tab switching only makes sense with tabs.
-- **Pricing tab.** It has no Figma frame, so it got a simple placeholder in the same style.
+- **Pricing tab.** It has no Figma frame, so it follows the same style: video and voice call prices that are checked (₹100 to ₹1,00,000), saved, and kept after a reload.
 - **Response-stats card (C32).** It uses slightly different spacing from C1. C1's spacing is kept so the page doesn't jump after a decline.
 - **Decline modal (C36).** Centred in the viewport rather than pinned at Figma's 245px top.
 - **Barter card copy.** The text overflows its box in Figma; here it wraps.
