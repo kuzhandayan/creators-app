@@ -1,0 +1,20 @@
+services:
+  # Hot reload: edit files on your machine, the browser updates instantly.
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules # keep the container's own node_modules
+    environment:
+      - VITE_POLLING=true # reliable file watching through the Docker mount
+
+  # Production build served by nginx, same image you would deploy to a server.
+  prod:
+    build: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped
